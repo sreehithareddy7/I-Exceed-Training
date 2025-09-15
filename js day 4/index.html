@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>World Clock with Tailwind</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✅ Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+</head>
+<body class="bg-gray-100 text-gray-800 min-h-screen flex flex-col items-center p-6">
+
+  <h1 class="text-4xl font-bold mb-8 text-center">🌍 World Clock</h1>
+
+  <div id="clockContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full max-w-7xl">
+    <!-- Clock cards will go here -->
+  </div>
+
+  <script>
+    const timeZones = [
+      'UTC',
+      'Europe/London',
+      'Europe/Paris',
+      'Asia/Kolkata',
+      'Asia/Tokyo',
+      'America/New_York',
+      'America/Los_Angeles',
+      'Australia/Sydney',
+      'Africa/Johannesburg',
+      'Asia/Dubai'
+    ];
+
+    const container = document.getElementById('clockContainer');
+    const clocks = {};
+
+    // Create cards for each timezone
+    timeZones.forEach(tz => {
+      const card = document.createElement('div');
+      card.className = "bg-white rounded-lg shadow-md p-6 flex flex-col items-center";
+
+      const zoneLabel = document.createElement('div');
+      zoneLabel.className = "text-lg font-semibold text-indigo-600 mb-2";
+      zoneLabel.textContent = tz;
+
+      const timeDisplay = document.createElement('div');
+      timeDisplay.className = "font-mono text-3xl md:text-4xl font-bold text-gray-800";
+      timeDisplay.id = `clock-${tz}`;
+      timeDisplay.textContent = 'Loading...';
+
+      card.appendChild(zoneLabel);
+      card.appendChild(timeDisplay);
+      container.appendChild(card);
+
+      clocks[tz] = timeDisplay;
+    });
+
+    // Update every second
+    function updateClocks() {
+      const now = new Date();
+      for (const tz of timeZones) {
+        const formatter = new Intl.DateTimeFormat('en-GB', {
+          timeZone: tz,
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: false
+        });
+        clocks[tz].textContent = formatter.format(now);
+      }
+    }
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+  </script>
+</body>
+</html>

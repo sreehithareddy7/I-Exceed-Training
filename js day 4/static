@@ -1,0 +1,155 @@
+// STATIC METHODS OF Object
+
+// 1. Object.assign()
+const target = { a: 1 };
+const source = { b: 2 };
+Object.assign(target, source);
+console.log('Object.assign:', target); // { a: 1, b: 2 }
+
+// 2. Object.create()
+const proto = { greet() { console.log('Hello!'); } };
+const obj1 = Object.create(proto);
+obj1.greet(); // Hello!
+
+// 3. Object.defineProperty()
+const obj2 = {};
+Object.defineProperty(obj2, 'hidden', {
+  value: 'secret',
+  enumerable: false
+});
+console.log('Object.defineProperty:', obj2.hidden); // secret
+
+// 4. Object.defineProperties()
+const obj3 = {};
+Object.defineProperties(obj3, {
+  name: { value: 'Alice', writable: true },
+  age: { value: 30, writable: true }
+});
+console.log('Object.defineProperties:', obj3);
+
+// 5. Object.entries()
+const obj4 = { a: 1, b: 2 };
+console.log('Object.entries:', Object.entries(obj4)); // [ ['a', 1], ['b', 2] ]
+
+// 6. Object.fromEntries()
+const entries = [['x', 10], ['y', 20]];
+console.log('Object.fromEntries:', Object.fromEntries(entries)); // { x: 10, y: 20 }
+
+// 7. Object.freeze()
+const frozen = { frozen: true };
+Object.freeze(frozen);
+frozen.frozen = false;
+console.log('Object.freeze:', frozen); // { frozen: true }
+
+// 8. Object.getOwnPropertyDescriptor()
+const descObj = { prop: 'value' };
+console.log('Object.getOwnPropertyDescriptor:', Object.getOwnPropertyDescriptor(descObj, 'prop'));
+
+// 9. Object.getOwnPropertyDescriptors()
+console.log('Object.getOwnPropertyDescriptors:', Object.getOwnPropertyDescriptors(descObj));
+
+// 10. Object.getOwnPropertyNames()
+const obj5 = Object.create({}, {
+  a: { value: 1, enumerable: true },
+  b: { value: 2, enumerable: false }
+});
+console.log('Object.getOwnPropertyNames:', Object.getOwnPropertyNames(obj5)); // ['a', 'b']
+
+// 11. Object.getOwnPropertySymbols()
+const sym = Symbol('secret');
+const obj6 = { [sym]: 'hidden' };
+console.log('Object.getOwnPropertySymbols:', Object.getOwnPropertySymbols(obj6)); // [Symbol(secret)]
+
+// 12. Object.getPrototypeOf()
+console.log('Object.getPrototypeOf:', Object.getPrototypeOf(obj1) === proto); // true
+
+// 13. Object.hasOwn()
+const obj7 = { key: 'value' };
+console.log('Object.hasOwn:', Object.hasOwn(obj7, 'key')); // true
+
+// 14. Object.is()
+console.log('Object.is:', Object.is(NaN, NaN)); // true
+console.log('Object.is:', Object.is(0, -0));    // false
+
+// 15. Object.isExtensible()
+const obj8 = {};
+console.log('Object.isExtensible (before):', Object.isExtensible(obj8)); // true
+Object.preventExtensions(obj8);
+console.log('Object.isExtensible (after):', Object.isExtensible(obj8)); // false
+
+// 16. Object.isFrozen()
+const frozenObj = Object.freeze({ foo: 'bar' });
+console.log('Object.isFrozen:', Object.isFrozen(frozenObj)); // true
+
+// 17. Object.isSealed()
+const sealedObj = Object.seal({ sealed: true });
+console.log('Object.isSealed:', Object.isSealed(sealedObj)); // true
+
+// 18. Object.keys()
+const obj9 = { x: 1, y: 2 };
+console.log('Object.keys:', Object.keys(obj9)); // ['x', 'y']
+
+// 19. Object.preventExtensions()
+const noAdd = {};
+Object.preventExtensions(noAdd);
+noAdd.newProp = 123;
+console.log('Object.preventExtensions:', noAdd.newProp); // undefined
+
+// 20. Object.seal()
+const sealed = { a: 1 };
+Object.seal(sealed);
+sealed.b = 2;
+delete sealed.a;
+console.log('Object.seal:', sealed); // { a: 1 }
+
+// 21. Object.setPrototypeOf()
+const base = { info: 'base' };
+const derived = {};
+Object.setPrototypeOf(derived, base);
+console.log('Object.setPrototypeOf:', derived.info); // 'base'
+
+// 22. Object.values()
+const obj10 = { p: 100, q: 200 };
+console.log('Object.values:', Object.values(obj10)); // [100, 200]
+
+
+
+// PROTOTYPE METHODS
+
+const demoObj = { name: 'John', age: 30 };
+
+// 1. constructor
+console.log('constructor:', demoObj.constructor === Object); // true
+
+// 2. hasOwnProperty()
+console.log('hasOwnProperty:', demoObj.hasOwnProperty('name')); // true
+console.log('hasOwnProperty:', demoObj.hasOwnProperty('toString')); // false
+
+// 3. isPrototypeOf()
+const baseObj = {};
+const childObj = Object.create(baseObj);
+console.log('isPrototypeOf:', baseObj.isPrototypeOf(childObj)); // true
+
+// 4. propertyIsEnumerable()
+console.log('propertyIsEnumerable:', demoObj.propertyIsEnumerable('name')); // true
+
+Object.defineProperty(demoObj, 'hiddenProp', {
+  value: 'secret',
+  enumerable: false
+});
+console.log('propertyIsEnumerable (hidden):', demoObj.propertyIsEnumerable('hiddenProp')); // false
+
+// 5. toLocaleString()
+const date = new Date();
+console.log('toLocaleString (Date):', date.toLocaleString());
+
+const num = 123456.789;
+console.log('toLocaleString (Number):', num.toLocaleString('en-US')); // e.g., "123,456.789"
+
+// 6. toString()
+console.log('toString (Array):', [1, 2, 3].toString()); // "1,2,3"
+console.log('toString (Object):', demoObj.toString()); // "[object Object]"
+
+// 7. valueOf()
+const numObj = new Number(42);
+console.log('valueOf:', numObj.valueOf()); // 42
